@@ -2,6 +2,8 @@ Se me ocurre usar dos clases
 
 # Mapa Electoral
 
+*Electopy.Mapa_Electoral(circunscripciones,partidos,diputados)*
+
 El Mapa Electoral tiene tres atributos
 
 1. Circunscripciones
@@ -11,6 +13,8 @@ El Mapa Electoral tiene tres atributos
 Esto podria ir dentro de la clase **Elecciones**. La unica razon por la que pienso que podria ir por separado, es que para comparar dos Elecciones, deberian de tener el mismo Mapa Electoral, pero con votos distintos. Ya que es asi, no se si el Mapa Electoral deberia de ser self contained, como algo separado a Votos.
 
 # Elecciones
+
+*Electopy.Elecciones(mapa electoral,votos)*
 
 Elecciones es una clase que se crea con dos inputs
 
@@ -23,40 +27,58 @@ Elecciones tendra los siguientes Metodos:
 
 ## Votos
 
-Elecciones.votos(partido,circunscripcion) te dara el numero de votos obtenidos por el Partido en esa circunscripcion. Si se pone solo un partido, sale todos los votos del partido en cada circunscripcion. Y si se pone solo la circunscripcion, sale todos los votos de cada partido en esa circunscripcion. Si no se pone nada sale todos los votos de cada partido en cada circunscripcion. Lo ideal es que tambien puedas meter listas de partidos y circunscripciones y te las de.
+*Elecciones.votos(partido,circunscripcion)*
+
+Te dara el numero de votos obtenidos por el Partido en esa circunscripcion. Si se pone solo un partido, sale todos los votos del partido en cada circunscripcion. Y si se pone solo la circunscripcion, sale todos los votos de cada partido en esa circunscripcion. Si no se pone nada sale todos los votos de cada partido en cada circunscripcion. Lo ideal es que tambien puedas meter listas de partidos y circunscripciones y te las de.
 
 ## Diputados
 
-Elecciones.diputados(partido,circunscripcion) es similar a votos, pero te da los diputados en vez de los votos.
+*Elecciones.diputados(partido,circunscripcion)*
+
+Es similar a votos, pero te da los diputados en vez de los votos.
 
 ## Parlamento
 
-Elecciones.parlamento() te da la composicion del parlamento. Es decir el total de diputados por cada partido. Parlamento tambien tiene un metodo adicional
+*Elecciones.parlamento()* 
+
+Te da la composicion del parlamento. Es decir el total de diputados por cada partido. Parlamento tambien tiene un metodo adicional
 
 ### Visual
 
-Elecciones.parlamento().visual() te da una representacion visual de la composicion del parlamento.
+*Elecciones.parlamento().visual()* 
+
+Te da una representacion visual de la composicion del parlamento.
 
 ## Mas Votado
 
-Elecciones.mas_votado(circunscripcion) te da el partido mas votado en cada circunscripcion. Tambien tiene un metodo adicional
+*Elecciones.mas_votado(circunscripcion)* 
+
+Te da el partido mas votado en cada circunscripcion. Tambien tiene un metodo adicional
 
 ### Visual
 
-Elecciones.mas_votado().visual() te muestra un mapa de España con el color del partido mas votado de cada circunscripcion
+*Elecciones.mas_votado().visual()* 
+
+Te muestra un mapa de España con el color del partido mas votado de cada circunscripcion
 
 ## Transformacion
 
-Eleccion.transformacion(transformacion) te da unas elecciones nuevas con el mismo **Mapa Electoral**, pero con los votos cambiados, siguiendo las normas de la transformacion. Esto seria algo como que el 100% de los votos de un partido vayan a parar a otro partido.
+*Eleccion.transformacion(transformacion)* 
+
+Te da unas elecciones nuevas con el mismo **Mapa Electoral**, pero con los votos cambiados, siguiendo las normas de la transformacion. Esto seria algo como que el 100% de los votos de un partido vayan a parar a otro partido.
 
 ## Comparar
 
-Eleccion.comparar(eleccion') si las dos elecciones tienen el mismo **Mapa Electoral** compara el resultado de las elecciones. Dependiendo de lo que queramos meter, a lo mejor el resultado deberia de ser una clase nueva en si mismo. Pero por ahora basta con solo la diferencia de escaños, asi que puede ser solo un metodo. Tambien se podria acceder a esta funcionalidad con
+*Eleccion.comparar(eleccion')*
 
-Electopy.comparar(eleccion, eleccion')
+Si las dos elecciones tienen el mismo **Mapa Electoral** compara el resultado de las elecciones. Dependiendo de lo que queramos meter, a lo mejor el resultado deberia de ser una clase nueva en si mismo. Pero por ahora basta con solo la diferencia de escaños, asi que puede ser solo un metodo. Tambien se podria acceder a esta funcionalidad con
+
+*Electopy.comparar(eleccion, eleccion')*
 
 Tendria el siguiente submetodo
 
 ### Visual
 
-Electopy.comparar(eleccion, eleccion').visual() daria una representacion visual de la comparacion
+*Electopy.comparar(eleccion, eleccion').visual()* 
+
+Daria una representacion visual de la comparacion
