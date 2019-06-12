@@ -82,3 +82,19 @@ Tendria el siguiente submetodo
 *Electopy.comparar(eleccion, eleccion').visual()* 
 
 Daria una representacion visual de la comparacion
+
+# Metodos de Carga
+
+A parte del metodo de meter tu el Mapa Electoral y el Data Frame de votos, habria dos metodos mas que crea el objeto de **Elecciones** por ti
+
+## From MIR
+
+*Electopy.from_mir(year=2019)*
+
+Este metodo cargaria las elecciones del 2019 descargando los resultados de la pagina web del MIR. Luego haria las transformaciones necesarias para crear las **Elecciones** y te daria el objeto correspondiente a esas elecciones
+
+## From Data Frame
+
+*Electopy.from_df(votos,diputados)*
+
+Seria el mismo Data Frame de votos que hace falta para crear el objeto. Se sacaria del indice las cirscunscipciones, y de columnas los partidos. Diputados seria una Series, que el indice son las circunscripciones (y ha de coincidir con los de el df), y los valores el numero de escaños. La diferencia entre el objeto **Elecciones** es que este metodo crea el **Mapa Electoral** por ti.
